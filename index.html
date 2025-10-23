@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Pembelajaran Perencanaan Produksi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f9;
+        }
+        .section-card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease-in-out;
+        }
+        .section-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+        .header-bg {
+            background-color: #3b82f6; /* Blue-500 */
+            background-image: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header Aplikasi -->
+        <header class="header-bg text-white p-8 rounded-2xl shadow-xl mb-8">
+            <h1 class="text-3xl sm:text-4xl font-extrabold mb-1">
+                Sistem Pembelajaran Perencanaan Produksi
+            </h1>
+            <p class="text-indigo-200">
+                Pahami dasar-dasar, elemen kunci, dan alat praktis untuk mengoptimalkan proses produksi Anda.
+            </p>
+        </header>
+
+        <!-- Bagian 1: Definisi dan Tujuan -->
+        <div id="definisi" class="section-card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b-2 border-indigo-200 pb-2">
+                1. Apa Itu Perencanaan Produksi?
+            </h2>
+            <p class="text-gray-600 mb-4 leading-relaxed">
+                **Perencanaan Produksi** (Production Planning) adalah proses penentuan bagaimana produk akan dibuat dan kapan proses tersebut akan dilakukan. Ini melibatkan peramalan permintaan, perencanaan kapasitas, penjadwalan operasi, dan manajemen bahan baku (inventaris).
+            </p>
+            <h3 class="font-semibold text-lg text-indigo-600 mt-4 mb-2">Tujuan Utama:</h3>
+            <ul class="list-disc list-inside text-gray-700 space-y-1">
+                <li>Memenuhi permintaan pelanggan secara tepat waktu.</li>
+                <li>Meminimalkan biaya produksi dan persediaan.</li>
+                <li>Mengoptimalkan penggunaan sumber daya (tenaga kerja, mesin, material).</li>
+                <li>Memastikan kualitas produk sesuai standar.</li>
+            </ul>
+        </div>
+
+        <!-- Bagian 2: Elemen Kunci Perencanaan -->
+        <div id="elemen" class="section-card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b-2 border-indigo-200 pb-2">
+                2. Elemen Kunci dalam Perencanaan Produksi
+            </h2>
+            <div class="space-y-4 text-gray-700">
+                <div>
+                    <h4 class="font-bold text-indigo-600">Peramalan Permintaan (Demand Forecasting)</h4>
+                    <p class="text-sm">Estimasi jumlah produk yang akan dibutuhkan pelanggan di masa depan. Peramalan yang akurat adalah dasar untuk semua perencanaan selanjutnya.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-indigo-600">Perencanaan Agregat (Aggregate Planning)</h4>
+                    <p class="text-sm">Menentukan tingkat produksi, persediaan, dan tenaga kerja selama jangka menengah (3-18 bulan), biasanya dikelompokkan berdasarkan kategori produk.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-indigo-600">Perencanaan Kebutuhan Material (MRP)</h4>
+                    <p class="text-sm">Sistem untuk menghitung material dan komponen yang dibutuhkan untuk memproduksi produk dalam kuantitas dan waktu yang tepat.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-indigo-600">Penjadwalan (Scheduling)</h4>
+                    <p class="text-sm">Penentuan urutan dan waktu spesifik untuk setiap tugas, mesin, dan sumber daya lainnya di lantai pabrik.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bagian 3: Alat Praktis - Kalkulator EOQ -->
+        <div id="eoq-calculator" class="section-card bg-indigo-50 border-t-4 border-indigo-500">
+            <h2 class="text-2xl font-bold text-indigo-800 mb-4">
+                3. Kalkulator EOQ (Economic Order Quantity)
+            </h2>
+            <p class="text-indigo-700 mb-6">
+                Hitung kuantitas pesanan yang optimal untuk meminimalkan total biaya persediaan Anda (biaya pemesanan dan biaya penyimpanan).
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-6">
+                <!-- Input Permintaan Tahunan (D) -->
+                <div>
+                    <label for="demand" class="block text-sm font-medium text-gray-700 mb-1">1. Permintaan Tahunan (D - Unit)</label>
+                    <input type="number" id="demand" placeholder="Cth: 1200" value="1200" min="0" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    <p class="text-xs text-gray-500 mt-1">Total unit yang dibutuhkan dalam setahun.</p>
+                </div>
+                <!-- Input Biaya Pemesanan (S) -->
+                <div>
+                    <label for="order-cost" class="block text-sm font-medium text-gray-700 mb-1">2. Biaya Pemesanan (S - Rp/Pesanan)</label>
+                    <input type="number" id="order-cost" placeholder="Cth: 100000" value="100000" min="0" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    <p class="text-xs text-gray-500 mt-1">Biaya tetap per kali pemesanan.</p>
+                </div>
+                <!-- Input Biaya Penyimpanan (H) -->
+                <div>
+                    <label for="holding-cost" class="block text-sm font-medium text-gray-700 mb-1">3. Biaya Penyimpanan (H - Rp/Unit/Tahun)</label>
+                    <input type="number" id="holding-cost" placeholder="Cth: 5000" value="5000" min="0" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    <p class="text-xs text-gray-500 mt-1">Biaya menyimpan 1 unit selama setahun.</p>
+                </div>
+            </div>
+
+            <!-- Tombol Hitung -->
+            <button onclick="calculateEOQ()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-lg shadow-md transition duration-300 transform hover:scale-[1.005]">
+                Hitung EOQ
+            </button>
+
+            <!-- Output Hasil -->
+            <div id="eoq-result" class="mt-6 p-4 bg-white border border-indigo-300 rounded-lg min-h-[50px]">
+                <p class="text-gray-500 italic">Masukkan nilai di atas dan tekan "Hitung EOQ".</p>
+            </div>
+        </div>
+
+        <!-- Bagian 4: Kesimpulan dan Langkah Lanjut -->
+        <div id="kesimpulan" class="section-card bg-gray-100">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b-2 border-indigo-200 pb-2">
+                4. Langkah Lanjut
+            </h2>
+            <p class="text-gray-600 leading-relaxed">
+                Perencanaan produksi yang sukses membutuhkan kombinasi alat analitis (seperti EOQ) dan pemahaman mendalam tentang kapasitas operasional dan fluktuasi pasar. Teruslah berlatih dengan skenario yang berbeda untuk mengasah kemampuan perencanaan Anda!
+            </p>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Fungsi untuk menghitung Economic Order Quantity (EOQ).
+         * Rumus: EOQ = Akar Kuadrat dari ((2 * D * S) / H)
+         * D = Permintaan Tahunan
+         * S = Biaya Pemesanan per Pesanan
+         * H = Biaya Penyimpanan per Unit per Tahun
+         */
+        window.calculateEOQ = () => {
+            // Ambil nilai dari input
+            const D = parseFloat(document.getElementById('demand').value);
+            const S = parseFloat(document.getElementById('order-cost').value);
+            const H = parseFloat(document.getElementById('holding-cost').value);
+            const resultEl = document.getElementById('eoq-result');
+
+            // Validasi input
+            if (isNaN(D) || isNaN(S) || isNaN(H) || D <= 0 || S <= 0 || H <= 0) {
+                resultEl.innerHTML = `
+                    <div class="p-3 bg-red-100 text-red-700 rounded-md font-medium">
+                        Input tidak valid. Pastikan semua nilai diisi dan lebih besar dari nol.
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                // Hitung EOQ
+                const eoq = Math.sqrt((2 * D * S) / H);
+                const ordersPerYear = D / eoq;
+                const totalAnnualCost = (D / eoq) * S + (eoq / 2) * H;
+
+                // Format ke Rupiah
+                const formatRupiah = (number) => {
+                    return new Intl.NumberFormat('id-ID', {
+                        style: 'currency',
+                        currency: 'IDR',
+                        minimumFractionDigits: 0
+                    }).format(number);
+                };
+
+                // Tampilkan hasil
+                resultEl.innerHTML = `
+                    <h4 class="text-xl font-bold text-indigo-700 mb-3">✅ Hasil Kalkulasi EOQ</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-gray-700">
+                        <div class="bg-indigo-100 p-3 rounded-lg border border-indigo-300">
+                            <span class="text-sm font-medium text-indigo-600 block">Kuantitas Pesanan Optimal (EOQ)</span>
+                            <span class="text-2xl font-extrabold text-indigo-800">${Math.round(eoq).toLocaleString('id-ID')} Unit</span>
+                        </div>
+                        <div class="bg-green-100 p-3 rounded-lg border border-green-300">
+                            <span class="text-sm font-medium text-green-600 block">Total Biaya Tahunan Minimum</span>
+                            <span class="text-2xl font-extrabold text-green-800">${formatRupiah(totalAnnualCost)}</span>
+                        </div>
+                        <div class="bg-gray-100 p-3 rounded-lg sm:col-span-2">
+                            <p class="text-sm">Anda harus memesan **${Math.round(eoq).toLocaleString('id-ID')} unit** setiap kali pemesanan, dengan frekuensi pemesanan sekitar **${ordersPerYear.toFixed(2)} kali** dalam setahun.</p>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                console.error("Kesalahan saat menghitung EOQ:", error);
+                resultEl.innerHTML = `
+                    <div class="p-3 bg-red-100 text-red-700 rounded-md font-medium">
+                        Terjadi kesalahan kalkulasi. Pastikan input Anda adalah angka yang wajar.
+                    </div>
+                `;
+            }
+        };
+
+        // Otomatis hitung saat halaman dimuat dengan nilai default
+        window.onload = function() {
+            calculateEOQ();
+        };
+
+    </script>
+</body>
+</html>
